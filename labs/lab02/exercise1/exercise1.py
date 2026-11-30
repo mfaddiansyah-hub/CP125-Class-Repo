@@ -64,3 +64,21 @@ else:
         fee3 = 20
 
 print(f"{plate3}: {minutes_parked3} min, RM{fee3:.2f}")
+
+
+
+
+
+def time_to_minutes(hour, minute):
+    minute_park = hour * 60 + minute
+    return minute_park
+
+def calculate_parking_fee(minute_park):
+    if minute_park <= 15:
+        fee = 0
+    else:
+        extra_hour = math.ceil((minute_park - 60) / 60)
+        fee = 3 + extra_hour * 2
+        if fee > 20:
+            fee = 20
+    return fee
